@@ -1310,8 +1310,26 @@
       adresler.set(id, yerelCihaz ? Capacitor.convertFileSrc(`${kok}/${id}.jpg`) : URL.createObjectURL(blobYap(await fotoOku(id))));
     }
   })();
+  var kDin = /* @__PURE__ */ new Set();
+  var kAnlik = () => {
+    const v = localStorage.getItem("banknot-ayar-kilit");
+    return { exists: !!v, data: () => JSON.parse(v), metadata: { fromCache: false } };
+  };
+  var kHaber = () => kDin.forEach((f2) => f2(kAnlik()));
+  var kilitBelge = { onSnapshot: (f2) => {
+    kDin.add(f2);
+    f2(kAnlik());
+    return () => kDin.delete(f2);
+  }, set: async (d) => {
+    localStorage.setItem("banknot-ayar-kilit", JSON.stringify(d));
+    kHaber();
+  }, delete: async () => {
+    localStorage.removeItem("banknot-ayar-kilit");
+    kHaber();
+  } };
   var db = {
     doc: (yol) => {
+      if (yol === "ayar/kilit") return yerelCihaz ? null : kilitBelge;
       const id = yol.split("/")[1];
       return { set: async (d) => {
         await kayitYaz(id, d);
