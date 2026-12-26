@@ -365,14 +365,15 @@ async function kYaz(is,y,ok,don){$('k-not').textContent='';$('k-b').textContent=
 function kDurum(){$('ksec').hidden=!kBitti;$('kdurum').textContent=kl?'Açık. Uygulama açılırken, yeni kayıtta ve silerken şifre sorar.':'Kapalı. Şifre koyarsanız uygulama açılırken, yeni kayıtta ve silerken sorar.';$('k-koy').textContent=kl?'Şifreyi değiştir':'Şifre koy';$('k-kaldir').hidden=!kl}
 function kDinle(){const r=kRef();if(!r?.onSnapshot||!window.crypto?.subtle){if(kMod==='bekle')kKapat();return}
  r.onSnapshot(s=>{const c=s.metadata?.fromCache;if(!s.exists&&c)return;const once=kl,d=s.exists?s.data():null,ilk=!kBitti;if(!c)kBitti=true;kl=d?.tuz&&d.ozet?{tuz:d.tuz,ozet:d.ozet}:null;kSakla();kDurum();
-  if(!kl){koy('banknot-deneme',{});if(kilitli||['eski','kaldir','izin'].includes(kMod))kKapat()}else if(kMod==='bekle')kGoster('ac');else if(ilk&&!once&&!kMod)kilitle()},()=>{if(kMod==='bekle')kKapat()})}
+  if(!kl){koy('banknot-deneme',{});if(kilitli||['eski','kaldir','izin'].includes(kMod))kKapat()}else if(kMod==='bekle')kGoster('ac');else if(ilk&&!once&&!kMod)kilitle();
+  if(ilk&&kBitti&&!kl&&!oku2('banknot-sifresiz')&&!kMod)kGoster('yeni','Uygulama açılırken, yeni kayıtta ve silerken sorulacak bir şifre belirleyin.')},()=>{if(kMod==='bekle')kKapat()})}
 $('k-tus').onclick=e=>{const t=e.target.dataset.t;if(t)kTus(t)};
 $('kilit').onkeydown=e=>{if(/^\d$/.test(e.key)&&!e.repeat)kTus(e.key);else if(e.key==='Backspace')kTus('Sil')};
 $('kilit').addEventListener('cancel',e=>{e.preventDefault();if(!kilitli&&kMod!=='is')kKapat()});$('kilit').addEventListener('close',()=>{if(kilitli)setTimeout(()=>{if(kilitli&&!$('kilit').open)$('kilit').showModal()})});
 $('k-alt').onclick=()=>{if(kMod==='ac')$('k-yar').hidden=!$('k-yar').hidden;else if(kMod!=='is')kKapat()};
 $('k-koy').onclick=()=>kGoster(kl?'eski':'yeni');$('k-kaldir').onclick=()=>kGoster('kaldir');
-$('dosya').addEventListener('click',()=>dosyaT=Date.now());let gizT=0;
-document.addEventListener('visibilitychange',()=>{const n=Date.now();if(document.hidden)gizT=n;else{if(gizT&&n-gizT>60000&&!(gizT-dosyaT<5000&&n-gizT<300000)){if($('kilit').open&&!kilitli)kKapat();kilitle()}gizT=0}});
+document.addEventListener('click',e=>{if(e.target.matches?.('input[type=file]')||e.target.closest?.('a[target],#exps,#y-al'))dosyaT=Date.now()},true);let gizT=0;
+document.addEventListener('visibilitychange',()=>{const n=Date.now();if(document.hidden)gizT=n;else{if(gizT&&n-gizT>15000&&!(gizT-dosyaT<5000&&n-gizT<300000)){if($('kilit').open&&!kilitli)kKapat();kilitle()}gizT=0}});
 // Kondisyon: Türk nümismatik piyasasının sınıfları ve uluslararası karşılıkları
 const KOND=[['Çil (UNC)','Kullanılmamış; kat, kırık ya da aşınma izi yok.'],['Çil altı (ÇA / AU)','Çok hafif bir kat ya da sayım izi gibi zor görülen tek bir kusur.'],['Çok çok temiz (ÇÇT / XF)','Çok az kullanılmış; en çok üç hafif kat ya da bir belirgin kırık.'],['Çok temiz (ÇT / VF)','Az kullanılmış; birkaç kat var, kâğıt hâlâ diri.'],['Temiz (T / F)','Dolaşım görmüş; çok sayıda kat ve kırık var, kâğıt yumuşamış.'],['Yıpranmış (VG ve altı)','Yırtık, leke, eksik parça ya da ağır aşınma var.']];
 const kondNot=()=>{$('kondnot').textContent=KOND.find(k=>k[0]===$('f-kond').value)?.[1]||''},kondCiz=v=>{$('f-kond').innerHTML='<option value="">Seçin</option>'+[...KOND.map(k=>k[0]),...(v&&!KOND.some(k=>k[0]===v)?[v]:[])].map(k=>`<option>${esc(k)}</option>`).join('')};
