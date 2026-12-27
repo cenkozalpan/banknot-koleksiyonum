@@ -213,10 +213,11 @@ function ozet(){
  const yz=(h,n)=>{const v=n?h/n*100:0;return '%'+nf(v,v>0&&v<10||v>99&&v<100?1:0)};
  $('pct').textContent=yz(have,KAT.length);$('pctx').textContent=KAT.length?`Cumhuriyet + Osmanlı: ${KAT.length} çeşidin ${have} tanesi elinizde`:'';
  $('ayri').innerHTML=['c','o'].filter(b=>of(b).length).map(b=>{const n=of(b).length,h=hv(of(b));return `<button data-git="${b}"><span>${BOL[b]}</span><b>${yz(h,n)}</b><i><u style="width:${h/n*100}%"></u></i><small>${h} / ${n} çeşit</small></button>`}).join('');
- const u=sum(R,usdOf),t=sum(R,r=>r.tutar),pr=R.filter(r=>usdOf(r)!=null),pa=sum(pr,r=>r.adet);
- $('figs').innerHTML=[[nf(sum(R,r=>r.adet)),'kâğıt para'],[pa?usd(u/pa):'–','para başı ortalama']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ // Alım değeri ve ayrıntıları yabancı paraları da kapsar; yüzdeler ve ağaç kapsamaz
+ const u=sum(recs,usdOf),t=sum(recs,r=>r.tutar),pr=recs.filter(r=>usdOf(r)!=null),pa=sum(pr,r=>r.adet);
+ $('figs').innerHTML=[[nf(sum(recs,r=>r.adet)),'kâğıt para'],[pa?usd(u/pa):'–','para başı ortalama']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
  $('dtl').textContent=tl(t);$('dusd').textContent=usd(u);
- const eks=R.length-pr.length;$('fnote').textContent=(eks?`${eks} kayıtta tutar ya da kur boş; dolar değerine katılmadı. `:'')+(recs.length>R.length?'Yabancı paralar bu rapora dahil değildir.':'');
+ const eks=recs.length-pr.length;$('fnote').textContent=(eks?`${eks} kayıtta tutar ya da kur boş; dolar değerine katılmadı. `:'')+(recs.length>R.length?'Yabancı paralar dahildir.':'');
  agac(C,R);
  const Y={};pr.forEach(r=>{const y=r.tarih?r.tarih.slice(0,4):'Tarihsiz';Y[y]=(Y[y]||0)+usdOf(r)});const mx=Math.max(...Object.values(Y),0)||1;
  $('alsec').hidden=!recs.length;$('ysec').hidden=!pr.length;$('years').innerHTML=Object.keys(Y).sort().map(y=>bar(y,Y[y]/mx*100,usd(Y[y]))).join('');
