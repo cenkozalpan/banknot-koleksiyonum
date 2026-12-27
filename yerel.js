@@ -1329,10 +1329,12 @@
   };
   var kilitBelge = yerelBelge("banknot-ayar-kilit");
   var takipBelge = yerelBelge("banknot-ayar-takip");
+  var gorunumBelge = yerelBelge("banknot-gorunum");
   var db = {
     doc: (yol) => {
       if (yol === "ayar/kilit") return yerelCihaz ? null : kilitBelge;
       if (yol === "ayar/takip") return takipBelge;
+      if (yol === "ayar/gorunum") return gorunumBelge;
       const id = yol.split("/")[1];
       return { set: async (d) => {
         await kayitYaz(id, d);
