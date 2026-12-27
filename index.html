@@ -615,12 +615,13 @@ $('ky-yen').onclick=()=>kyO?kyO.dur.abort():kayAra();
 let nt=null,netIds=[],netH='';
 function netCiz(L){if(L)netIds=L.map(r=>r.id);const q=$('q-ara').value.trim(),y=araS;if(nt&&(y||nt.q!==q)){nt.o?.dur.abort();nt=null}
  const n=netIds.length,dg=(t,d,c='pri')=>`<button type="button" class="${c}" id="net-b" data-n="${d}">${t}</button>`;let h='';
- if(n){if(ornek&&webVar)h=degO?dg('Durdur','x','sec')+`<p class="note busy" role="status">Yerli ve yabancı siteler taranıyor: ${Math.min(degBit+1,degTop)} / ${degTop}.</p>`:dg(n>1?`${n} para için tüm siteleri tara`:'Tüm siteleri tara','r')+(degMsj?`<p class="note" role="status">${esc(degMsj)}</p>`:'')}
+ if(n){if(ornek&&webVar)h=degO?dg('Durdur','x','sec')+`<p class="note busy" role="status">Yerli ve yabancı siteler taranıyor: ${Math.min(degBit+1,degTop)} / ${degTop}.</p>`:dg(n>1?`Kayıtlı ${n} paramın değerini yenile`:'Kayıtlı paramın değerini yenile','r','sec')+(degMsj?`<p class="note" role="status">${esc(degMsj)}</p>`:'')}
  else if(!y&&q.length>1){const d=nt?.d,kr=KUR[KD[KD.length-1]],T=v=>kr?'≈ '+tl(Math.round(v*kr)):'';
   if(ornek&&webVar)h=nt?.o?dg('Durdur','x','sec')+'<p class="note busy" role="status">Yerli ve yabancı siteler taranıyor. Birkaç dakika sürebilir.</p>':dg('Tüm siteleri tara','m')+(nt?.m?`<p class="note" role="status">${esc(nt.m)}</p>`:'');
   if(d?.usd)h+=`<div class="kut uc">${kutu('Güncel değer','≈ '+usd(d.usd),T(d.usd))}${kutu('En düşük',d.alt?usd(d.alt):'–',d.alt?T(d.alt):'')}${kutu('En yüksek',d.ust?usd(d.ust):'–',d.ust?T(d.ust):'')}</div><p class="note">${esc([d.n,'Güven: '+d.g+'.'].filter(Boolean).join(' '))}</p>`;
   h+=siteBol(siteList(d,{metin:q}),x=>`<a class="ds tk" href="${esc(x.u)}" target="_blank" rel="noopener"><span>${esc(x.b).replace(/\.(?=\w)/g,'<wbr>.')}<small>${x.alt}</small></span><em>${x.f?usd(x.f):'›'}</em></a>`,(b,ic)=>`<h3>${b}</h3>${ic}`)}
- if(h!==netH)$('ara-net').innerHTML=netH=h}
+ const N=$('ara-net'),A=$('ara-l');if(n?A.nextElementSibling!==N:N.nextElementSibling!==A)A[n?'after':'before'](N); // kayıt varsa listenin altında
+ if(h!==netH)N.innerHTML=netH=h}
 async function netAra(){const q=$('q-ara').value.trim(),o={dur:new AbortController()},b=nt={q,o};netCiz();try{b.d=await degAl(o,{metin:q.slice(0,120)});if(!b.d.usd)b.m='Güvenilir bir fiyat bulunamadı. '+b.d.n}catch(e){b.m=e?.code==='cancelled'?'':e?.code==='rate_limited'?okuHata(e).replace(' ya da elle yazın',''):'Siteler şu anda taranamadı. Yeniden deneyin.'}b.o=null;if(nt===b)netCiz()}
 $('ara-net').onclick=e=>{const n=e.target.closest('#net-b')?.dataset.n;if(n==='r')degEkle(netIds);else if(n==='m')netAra();else if(n==='x'){if(nt?.o)nt.o.dur.abort();else if(degO){degKuy=[];degO.dur.abort()}}};
 function araCiz(){const q=$('q-ara').value.trim(),y=araS;$('ara-tara').hidden=!ornek;$('ara-son').hidden=!y;
