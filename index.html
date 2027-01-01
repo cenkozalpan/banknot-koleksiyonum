@@ -314,7 +314,8 @@ function fbol(b){fb=b;$('fseg').innerHTML=Object.keys(BOL).map(x=>`<button type=
  $('dl').innerHTML=[...new Set([...(b==='o'?PAD:[]),...recs.filter(r=>r.bolum===b).map(r=>r.ulke)])].map(x=>`<option value="${esc(x)}">`).join('')}
 function fem(g,id){$('f-em').value=g;const C=counts(),serbest=fb!=='c'&&!g;$('g-bn').hidden=serbest;$('g-s').hidden=!serbest;$('f-bn').innerHTML='<option value="">Seçin</option>'+KAT.filter(k=>k.bol===fb&&k.g===g).map(k=>`<option value="${esc(k.id)}">${esc(tam(k)+(C['c|'+k.id]?' (var)':''))}</option>`).join('');$('f-bn').value=id||''}
 // Son bültenden sonraki hafta sonu günlerinde son iş gününün kuru geçerlidir; sonraki iş günleri bilinmez.
-const sonGun=t=>{const s=KD[KD.length-1];if(t<=s)return true;for(let d=Date.parse(s)+864e5;d<=Date.parse(t);d+=864e5)if(![0,6].includes(new Date(d).getUTCDay()))return false;return true};
+// Son kurdan sonraki günler yalnız hafta sonu ya da 1 Ocak ise son kur geçerlidir
+const sonGun=t=>{const s=KD[KD.length-1];if(t<=s)return true;for(let d=Date.parse(s)+864e5;d<=Date.parse(t);d+=864e5){const x=new Date(d);if(![0,6].includes(x.getUTCDay())&&(x.getUTCMonth()||x.getUTCDate()>1))return false}return true};
 function kurBul(t){if(!t||!KD.length||t<KD[0]||!sonGun(t))return null;let a=0,b=KD.length-1;while(a<b){const m=(a+b+1)>>1;KD[m]<=t?a=m:b=m-1}const g=(Date.parse(t)-Date.parse(KD[a]))/864e5;return g>12?null:{g:KD[a],k:KUR[KD[a]]}}
 function kurYaz(){const t=$('f-tarih').value,f=kurBul(t);if(kurAuto)$('f-kur').value=f?inp(f.k):'';kurNot()}
 function kurNot(){const t=$('f-tarih').value,f=kurBul(t),a=num($('f-tutar').value),k=num($('f-kur').value,1),v=a&&k?` Karşılığı ${usd(a/k)}.`:'';
