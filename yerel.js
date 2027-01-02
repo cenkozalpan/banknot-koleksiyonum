@@ -1394,6 +1394,7 @@
     for (const k of ["not", "kond", "seri", "kimden"]) d[k] = metinAl(r[k]);
     if (typeof r.kat === "string" && r.kat) d.kat = r.kat;
     else for (const k of ["ulke", "kupur", "yil", ...r.ktutar ? ["ktutar", "kpara"] : []]) d[k] = metinAl(r[k]);
+    if (r.bolum === "y" && ["e", "h"].includes(r.ted)) d.ted = r.ted;
     if (Array.isArray(r.imza)) {
       const im = r.imza.slice(0, 6).map((i) => ({ ad: metinAl(i?.ad), unvan: metinAl(i?.unvan) })).filter((i) => i.ad || i.unvan);
       if (im.length) d.imza = im;
